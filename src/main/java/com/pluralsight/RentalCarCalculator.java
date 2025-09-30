@@ -1,0 +1,94 @@
+package com.pluralsight;
+
+import java.util.Scanner;
+
+public class RentalCarCalculator {
+    public static void main(String[] args) {
+
+        //call methods here
+
+        //initializing imports
+        Scanner scanner = new Scanner(System.in);
+
+        //defining prices
+        double carPrice = 29.99;
+        double under25Surcharge = .30;
+        double tollTag = 3.95;
+        double gps = 2.95;
+        double roadsideAssist = 3.95;
+
+
+        //prompting for age
+        System.out.printf("Please be mindful that if you are under 25 there will be a %.0f%% additional charge.\n What is your age? \n ", under25Surcharge *100 );
+        int age = scanner.nextInt();
+
+        scanner.nextLine();
+
+        //prompting user for the pickup date & number of days
+        System.out.println("When would you like to pick up the rental?(YYYY-MM-DD)");
+        String PickUpDate = scanner.nextLine();
+
+        System.out.println("How many days will you be renting?");
+        int numDays = scanner.nextInt();
+
+        //eating line
+        scanner.nextLine();
+
+        //asking if add-ons wanted
+        System.out.printf("Would you like an electrical toll tag for an additional %f per day? (Y or N) \n ", tollTag);
+        String wantTag = scanner.nextLine();
+
+        System.out.printf(" \n Would you like the GPS add on for %f per day? (Y or N) \n ", gps);
+        String wantGPS = scanner.nextLine();
+
+        System.out.printf("\n Would you like to add on roadside assistance for %f per day? (Y or N)\n ", roadsideAssist);
+        String wantRoadAssist = scanner.nextLine();
+
+
+
+
+
+
+    }
+
+    //create methods here
+    public static double totalCalculator(double carPrice, int age, int numDays, double under25Surcharge, double tollTag,String wantTag,  double gps, String wantGPS, double roadsideAssist, String wantRoadAssist) {
+       double ttl = 0;
+       switch (ttl)
+
+    }
+
+}
+
+
+
+/*
+steps
+create main method
+prompt user for
+create method that calculates and displays:
+a. basic car rental
+b. options cost
+c. underage driver surcharge
+d. total cost
+
+
+Step 2
+prompt user for
+a. pickup date (store as a string)
+b. number of days for the rental
+c. whether they want an electronic toll tag at $3.95/day (yes/no)
+d. whether they want a GPS at $2.95/day (yes/no)
+e. whether they want roadside assistance at $3.95/day (yes/no)
+f. their current age
+
+Calculate and display:
+a. basic car rental
+b. options cost
+c. underage driver surcharge
+d. total cost
+The basic car rental is $29.99 per day. There is a 30% surcharge on the basic car
+rental for drivers under 25. All taxes have already been incorporated into the
+fees shown.
+
+ */
