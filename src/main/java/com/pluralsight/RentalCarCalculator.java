@@ -19,7 +19,7 @@ public class RentalCarCalculator {
 
 
         //prompting for age
-        System.out.printf("Please be mindful that if you are under 25 there will be a %.0f%% additional charge.\n What is your age? \n ", under25Surcharge *100 );
+        System.out.printf("Please be mindful that if you are under 25 there will be a %.0f%% additional charge.\nWhat is your age? \n ", under25Surcharge *100 );
         int age = scanner.nextInt();
 
         scanner.nextLine();
@@ -35,20 +35,28 @@ public class RentalCarCalculator {
         scanner.nextLine();
 
         //asking if add-ons wanted
-
         System.out.println("Would you like add-ons for your rental? (Y/N)");
-        String wantAddOns = scanner.nextLine();
+        String wantAddOns = scanner.nextLine().trim();
 
-        System.out.printf("Would you like an electrical toll tag for an additional %f per day? (Y or N) \n ", tollTag);
-        String wantTag = scanner.nextLine();
+        String wantTag = "N";
+        String wantGPS ="N";
+        String wantRoadAssist ="N";
 
-        System.out.printf(" \n Would you like the GPS add on for %f per day? (Y or N) \n ", gps);
-        String wantGPS = scanner.nextLine();
+        if(wantAddOns.equalsIgnoreCase("Y")) {
+            System.out.printf("Would you like an electrical toll tag for an additional %.2f per day? (Y or N)\n ", tollTag);
+            wantTag = scanner.nextLine().trim();
 
-        System.out.printf("\n Would you like to add on roadside assistance for %f per day? (Y or N)\n ", roadsideAssist);
-        String wantRoadAssist = scanner.nextLine();
+            System.out.printf("Would you like the GPS add on for %.2f per day? (Y or N)\n", gps);
+            wantGPS = scanner.nextLine().trim();
 
+            System.out.printf("Would you like to add on roadside assistance for %.2f per day? (Y or N)\n ", roadsideAssist);
+            wantRoadAssist = scanner.nextLine().trim();
+        }
+        //calling add on ttl & total
+        double addOnttl = addOnCalculator(wantAddOns, tollTag, wantTag, gps, wantGPS, roadsideAssist, wantRoadAssist);
+        double total = ttlCalculator(carPrice, numDays, age, under25Surcharge, addOnttl);
 
+        System.out.printf("Your total will be %.2f", total);
 
 
 
@@ -59,7 +67,7 @@ public class RentalCarCalculator {
     //calculator for add-ons total
 
     //method checks if the user wants add ons, if yes, it checks which add on they want individually and adds the price to the ttl
-    public static double totalCalculator(String wantAddOns, double tollTag,String wantTag,  double gps, String wantGPS, double roadsideAssist, String wantRoadAssist) {
+    public static double addOnCalculator(String wantAddOns, double tollTag,String wantTag,  double gps, String wantGPS, double roadsideAssist, String wantRoadAssist) {
        double addOnttl = 0;
        if(wantAddOns.equalsIgnoreCase("Y")) {
            if(wantTag.equalsIgnoreCase("Y")) {
@@ -74,6 +82,15 @@ public class RentalCarCalculator {
 
     }
 
+
+    public static double ttlCalculator(double carPrice, int numDays, int age, double under25Surcharge, double addOnttl) {
+        double total = 0;
+        if(age <= 25) {
+            total = numDays * ((carPrice + (carPrice * under25Surcharge)) + addOnttl);
+        } else
+            total = numDays * (carPrice + addOnttl);
+        return total;
+    }
 }
 
 
