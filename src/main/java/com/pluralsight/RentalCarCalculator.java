@@ -35,6 +35,10 @@ public class RentalCarCalculator {
         scanner.nextLine();
 
         //asking if add-ons wanted
+
+        System.out.println("Would you like add-ons for your rental? (Y/N)");
+        String wantAddOns = scanner.nextLine();
+
         System.out.printf("Would you like an electrical toll tag for an additional %f per day? (Y or N) \n ", tollTag);
         String wantTag = scanner.nextLine();
 
@@ -52,9 +56,21 @@ public class RentalCarCalculator {
     }
 
     //create methods here
-    public static double totalCalculator(double carPrice, int age, int numDays, double under25Surcharge, double tollTag,String wantTag,  double gps, String wantGPS, double roadsideAssist, String wantRoadAssist) {
-       double ttl = 0;
-       switch (ttl)
+    //calculator for add-ons total
+
+    //method checks if the user wants add ons, if yes, it checks which add on they want individually and adds the price to the ttl
+    public static double totalCalculator(String wantAddOns, double tollTag,String wantTag,  double gps, String wantGPS, double roadsideAssist, String wantRoadAssist) {
+       double addOnttl = 0;
+       if(wantAddOns.equalsIgnoreCase("Y")) {
+           if(wantTag.equalsIgnoreCase("Y")) {
+               addOnttl += tollTag;
+           } if(wantGPS.equalsIgnoreCase("Y")) {
+               addOnttl += gps;
+           } if(wantRoadAssist.equalsIgnoreCase("Y")) {
+               addOnttl += roadsideAssist;
+           }
+       }
+       return addOnttl;
 
     }
 
